@@ -16,6 +16,7 @@
 <style>
 :root{--ivory:#F4F1EA;--ivory-2:#EAE4D8;--ink:#171A20;--ink-2:#20252E;--ink-3:#2B313C;--ember:#F26A2E;--ember-text:#B44A17;--muted:#4A505A;--muted-d:#B7B1A6;--line:#DDD6C8;--radius:18px}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -420,7 +421,7 @@ function openGame(g, start=0){
   $("#mPills").innerHTML=`<span class="${statusClass(g.status)}">${g.status}</span>`+(g.tags||[]).map(t=>`<span class="pill">${t}</span>`).join("");
   $("#mSys").innerHTML=(g.sys||[]).map(s=>`<li>${s}</li>`).join("");
   $("#mSys").parentElement.hidden=!(g.sys&&g.sys.length);
-  const p=$("#mPlay"); if(g.play){p.href=g.play;p.hidden=false}else{p.hidden=true}
+  const p=$("#mPlay"); if(g.play){p.href=g.play;p.hidden=false}else{p.removeAttribute("href");p.hidden=true}
   $("#mThumbs").innerHTML=g.shots.length>1?g.shots.map((s,j)=>`<button type="button" aria-label="${s[1]}"><img src="img/${s[0]}.webp" alt=""></button>`).join(""):"";
   document.querySelectorAll("#mThumbs button").forEach((b,j)=>b.onclick=()=>show(j));
   show(start); modal.showModal();
